@@ -1,4 +1,4 @@
-const path = require('path');
+const path = require('path'); 
 const express = require('express');
 const { Pool } = require('pg');
 
@@ -80,8 +80,8 @@ app.put('/api/tasks', client, async (req, res) => {
   catch (e) { console.error(e); res.status(500).json({ error: 'Could not save tasks' }); }
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
-app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.use(express.static(path.join(__dirname, 'Public')));
+app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'Public', 'index.html')));
 
 store.init().then(() => app.listen(PORT, () => console.log('Taskboard running on port ' + PORT)))
   .catch((e) => { console.error('Startup failed:', e); process.exit(1); });
